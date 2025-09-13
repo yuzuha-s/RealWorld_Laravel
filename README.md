@@ -68,38 +68,10 @@ php artisan serve
 管理者は記事の新規登録、記事の著者は編集、削除ができます。   
 ※ 編集ページで**ログインユーザー＝著者**の場合のみ編集・削除ができる。  
 ユーザー登録、ログイン機能があります。
-:::mermaid
-graph TB
-  subgraph "閲覧者 ArticleController"
-    Home[/ホーム画面/]
-    Create[/記事新規登録/]
-    Article[/記事詳細/]
-  end
-  subgraph "新規登録 UserController"
-    Signup[/ユーザー新規登録/]
-  end
-  subgraph "認証 AuthController"
-    Signin[/ログイン/]
-  end
 
-  subgraph " "
-  管理者AdminArticleController
-    AdminHome[/管理者：ホーム/]
-    AdminArticle[/管理者：記事詳細/]
-    AdminEdit[/管理者=著者：記事編集/]
-  end
-  
-    Home --> Create
-    Home --> Article
-    Home --> Signin
-    Home --> Signup
-    Signin --> |認証|AdminHome
-    AdminHome --> AdminArticle
-    AdminArticle -->|認証：管理者=著者| AdminEdit
-    Signup --> |登録|AdminHome
-    AdminEdit --> |削除・更新|AdminHome
-    
-:::
+
+![alt text](image-1.png)
+
 ## ビューディレクトリ
 ```
 ─ resources
